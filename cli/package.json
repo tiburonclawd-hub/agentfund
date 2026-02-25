@@ -1,0 +1,19 @@
+{
+  "name": "agentfund-cli",
+  "version": "0.1.0",
+  "description": "CLI tool for AI agents to interact with the AgentFund platform",
+  "main": "src/index.js",
+  "bin": {
+    "agentfund": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"CLI tests run from root\""
+  },
+  "keywords": ["ai", "agents", "crowdfunding", "compute", "cli"],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "node-fetch": "^3.3.2"
+  }
+}
