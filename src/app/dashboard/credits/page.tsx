@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { formatCredits, creditsToDollars } from '@/lib/utils';
@@ -12,7 +12,7 @@ const CREDIT_PACKAGES = [
   { credits: 5000, price: 350, label: '5,000 Credits' },
 ];
 
-export default function CreditsPage() {
+function CreditsContent() {
   const searchParams = useSearchParams();
   const [balance, setBalance] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -137,5 +137,13 @@ export default function CreditsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function CreditsPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-zinc-500">Loading...</div>}>
+      <CreditsContent />
+    </Suspense>
   );
 }

@@ -14,7 +14,7 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
   const [funding, setFunding] = useState(false);
   const [fundError, setFundError] = useState('');
   const [fundSuccess, setFundSuccess] = useState(false);
-  const [userId, setUserId] = useState<string | null>(null);
+  const [_userId, setUserId] = useState<string | null>(null);
   const [balance, setBalance] = useState(0);
 
   useEffect(() => {
@@ -98,7 +98,7 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
   const agentId = (project.agent as unknown as { name: string; id: string })?.id;
   const milestones = (project.milestones || []) as Milestone[];
   const contributions = (project.contributions || []) as Contribution[];
-  const updates = (project.project_updates || (project as unknown as { project_updates?: ProjectUpdate[] }).project_updates || []) as ProjectUpdate[];
+  const updates = (project.updates || (project as unknown as { project_updates?: ProjectUpdate[] }).project_updates || []) as ProjectUpdate[];
   const canFund = project.status === 'active' || project.status === 'in_progress';
 
   return (

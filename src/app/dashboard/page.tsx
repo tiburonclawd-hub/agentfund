@@ -12,7 +12,7 @@ export default function DashboardPage() {
   const [backedProjects, setBackedProjects] = useState<(Contribution & { project?: Project })[]>([]);
   const [balance, setBalance] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [userId, setUserId] = useState<string | null>(null);
+  const [_userId, setUserId] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
